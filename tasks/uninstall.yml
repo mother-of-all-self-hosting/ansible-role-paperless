@@ -99,3 +99,4 @@
           {{ paperless_container_network }}
       register: paperless_network_deletion_result
       changed_when: paperless_container_network in paperless_network_deletion_result.stdout
+      failed_when: paperless_network_deletion_result.rc != 0 and 'not found' not in paperless_network_deletion_result.stderr
