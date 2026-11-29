@@ -125,6 +125,6 @@
     paperless_restart_necessary: >-
       {{
         paperless_support_files_result.changed | default(false)
-        or paperless_systemd_services_result.changed | default(false)
         or paperless_container_images_pull_result.changed | default(false)
+        or paperless_systemd_services_result.changed | default(false)
       }}
