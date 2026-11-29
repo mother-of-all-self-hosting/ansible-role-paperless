@@ -126,5 +126,7 @@
       {{
         paperless_support_files_result.changed | default(false)
         or paperless_container_images_pull_result.changed | default(false)
+        or paperless_network_creation_result_ansible_module.changed | default(false)
+        or paperless_network_creation_result_command.changed | default(false)
         or paperless_systemd_services_result.changed | default(false)
       }}
