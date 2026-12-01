@@ -35,20 +35,15 @@
       group: "{{ paperless_consume_path_gid }}"
 
 - name: Ensure Paperless-ngx support files installed
-  when: item.when | bool
   ansible.builtin.template:
-    src: "{{ item.src }}"
-    dest: "{{ item.dest }}"
+    src: "{{ role_path }}/templates/{{ item }}.j2"
+    dest: "{{ paperless_base_path }}/{{ item }}"
     mode: "0640"
     owner: "{{ paperless_uid }}"
     group: "{{ paperless_gid }}"
   with_items:
-    - src: "{{ role_path }}/templates/env.j2"
-      dest: "{{ paperless_base_path }}/env"
-      when: true
-    - src: "{{ role_path }}/templates/labels.j2"
-      dest: "{{ paperless_base_path }}/labels"
-      when: true
+    - env
+    - labels
   register: paperless_support_files_result
 
 # The bundled Apache Tika Server and Gotenberg installations have been removed
