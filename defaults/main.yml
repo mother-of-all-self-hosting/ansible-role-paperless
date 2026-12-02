@@ -36,6 +36,8 @@ paperless_container_media_path: "/usr/src/paperless/media"
 # renovate: datasource=docker depName=ghcr.io/paperless-ngx/paperless-ngx versioning=semver
 paperless_version: "3.5.1"
 
+paperless_architecture: amd64
+
 # IDs used for both host directory ownership and the Paperless user in the container.
 paperless_uid: ""
 paperless_gid: ""
