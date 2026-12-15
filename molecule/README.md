@@ -49,6 +49,10 @@ Currently these testing scenarios are available:
 
 Tests a standard Paperless-ngx installation.
 
+### `default-stale-container`
+
+Tests that Paperless-ngx is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
+
 ### `default-tika`
 
 Tests a standard Paperless-ngx installation with the Apache Tika server.
