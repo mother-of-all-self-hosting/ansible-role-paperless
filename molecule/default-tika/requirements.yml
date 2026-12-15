@@ -8,7 +8,7 @@ roles:
     version: v9.10.3-1
     name: ansible-role-gotenberg
   - src: git+https://progressiv.radicle.garden/zbk3MzAN6SX6d8pa9DT2kHDscyr6.git
-    version: v4.1.0-0
+    version: v4.3.0-0
     name: ansible-role-tika
   - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-valkey.git
     version: v9.2.2-2
