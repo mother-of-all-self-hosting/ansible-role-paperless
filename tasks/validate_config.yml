@@ -41,6 +41,8 @@
     - { "old": "paperless_tika_endpoint", "new": "paperless_environment_variables_paperless_tika_endpoint" }
     - { "old": "paperless_tika_gotenberg_endpoint", "new": "paperless_environment_variables_paperless_tika_gotenberg_endpoint" }
     - { "old": "paperless_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
+    - { "old": "paperless_http_header_xss_protection", "new": "<removed> (deprecated; use paperless_http_header_content_security_policy instead)" }
+    - { "old": "paperless_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
     - { "old": "paperless_loglevel", "new": "<removed>" }
 
     - { "old": "paperless_gotenberg_bundled_enabled", "new": "<removed> (the bundled Gotenberg was removed; point `paperless_environment_variables_paperless_tika_gotenberg_endpoint` at an external instance, e.g. one installed by the MASH gotenberg role)" }
