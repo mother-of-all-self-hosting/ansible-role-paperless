@@ -67,18 +67,25 @@
     - gotenberg-env
     - gotenberg-labels
 
-- name: Ensure Paperless-ngx container image is pulled
-  when: item.when | bool
+- name: Ensure Paperless-ngx container image is pulled via community.docker.docker_image_pull
+  when: devture_systemd_docker_base_container_image_pull_method == 'ansible-module'
   community.docker.docker_image_pull:
-    name: "{{ item.image }}"
+    name: "{{ paperless_container_image }}"
     pull: always
-  with_items:
-    - image: "{{ paperless_container_image }}"
-      when: true
-  register: paperless_container_images_pull_result
+  register: paperless_container_image_pull_result_ansible_module
   retries: "{{ devture_playbook_help_container_retries_count }}"
   delay: "{{ devture_playbook_help_container_retries_delay }}"
-  until: paperless_container_images_pull_result is not failed
+  until: paperless_container_image_pull_result_ansible_module is not failed
+
+- name: Ensure Paperless-ngx container image is pulled via ansible.builtin.command
+  when: devture_systemd_docker_base_container_image_pull_method == 'command'
+  ansible.builtin.command:
+    cmd: "{{ devture_systemd_docker_base_host_command_docker }} pull {{ paperless_container_image }}"
+  register: paperless_container_image_pull_result_command
+  retries: "{{ devture_playbook_help_container_retries_count }}"
+  delay: "{{ devture_playbook_help_container_retries_delay }}"
+  until: paperless_container_image_pull_result_command is not failed
+  changed_when: "'Downloaded newer image' in paperless_container_image_pull_result_command.stdout"
 
 - name: Run if 'host' network is not specified to be used
   when: paperless_container_network != 'host'
@@ -124,7 +131,8 @@
     paperless_restart_necessary: >-
       {{
         paperless_support_files_result.changed | default(false)
-        or paperless_container_images_pull_result.changed | default(false)
+        or paperless_container_image_pull_result_ansible_module.changed | default(false)
+        or paperless_container_image_pull_result_command.changed | default(false)
         or paperless_network_creation_result_ansible_module.changed | default(false)
         or paperless_network_creation_result_command.changed | default(false)
         or paperless_systemd_services_result.changed | default(false)
