@@ -14,7 +14,7 @@
   when: "lookup('ansible.builtin.varnames', ('^' + item.old + '$'), wantlist=True) | length > 0"
   with_items:
     - { "old": "paperless_env_path", "new": "<removed>" }
-    - { "old": "paperless_tmp_size", "new": "paperless_container_tmpfs_tmp_size" }
+    - { "old": "paperless_tmp_size", "new": "paperless_container_tmpfs_tmp_size (the old value with 'm' at the end)" }
     - { "old": "paperless_container_additional_mounts", "new": "paperless_container_additional_volumes" }
     - { "old": "paperless_variables_additional_variables", "new": "paperless_environment_variables_additional_variables" }
     - { "old": "paperless_http_header_content_permission_policy", "new": "paperless_http_header_permissions_policy" }
